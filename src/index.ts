@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { createServer } from './api/server.js';
 import { db, schema } from './db/index.js';
 import { config } from './utils/config.js';

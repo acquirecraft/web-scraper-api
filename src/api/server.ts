@@ -27,14 +27,20 @@ export async function createServer(): Promise<FastifyInstance> {
   });
 
   await fastify.register(helmet, {
+    // Disable HSTS for local development (no TLS)
+    hsts: false,
     // Enable CSP for Swagger UI with necessary permissions
     contentSecurityPolicy: {
+      useDefaults: false,
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'"], // Swagger UI needs inline scripts
-        styleSrc: ["'self'", "'unsafe-inline'"],  // Swagger UI needs inline styles
+        scriptSrc: ["'self'", "'unsafe-inline'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
         imgSrc: ["'self'", 'data:', 'https:'],
         connectSrc: ["'self'"],
+        fontSrc: ["'self'", 'data:'],
+        objectSrc: ["'none'"],
+        frameAncestors: ["'self'"],
       },
     },
   });
