@@ -1,0 +1,48 @@
+{
+  "name": "web-scraper-api",
+  "version": "1.0.0",
+  "description": "Secure, self-hosted web scraper API with hybrid Playwright/Cheerio scraping",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:studio": "drizzle-kit studio",
+    "test": "tsx --test src/**/*.test.ts"
+  },
+  "keywords": [
+    "scraper",
+    "api",
+    "playwright",
+    "crawlee"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@fastify/cors": "^11.2.0",
+    "@fastify/helmet": "^13.0.2",
+    "@fastify/swagger": "^9.6.1",
+    "@fastify/swagger-ui": "^5.2.5",
+    "better-sqlite3": "^12.6.2",
+    "bullmq": "^5.67.2",
+    "crawlee": "^3.15.3",
+    "drizzle-orm": "^0.45.1",
+    "fastify": "^5.7.4",
+    "ioredis": "^5.9.2",
+    "nanoid": "^5.1.6",
+    "pino": "^10.3.0",
+    "playwright": "^1.58.1",
+    "safe-regex2": "^5.0.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^25.2.0",
+    "drizzle-kit": "^0.31.8",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

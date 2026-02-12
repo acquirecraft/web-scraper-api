@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  scraper-api:
+    build: .
+    container_name: scraper-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - REDIS_URL=redis://redis:6379
+      - DATABASE_PATH=/data/scraper.db
+      # Admin API key (required)
+      - ADMIN_API_KEY=${ADMIN_API_KEY}
+      # LLM Configuration (optional)
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - DEFAULT_LLM_MODEL=${DEFAULT_LLM_MODEL:-anthropic/claude-3-haiku}
+      # Proxy Configuration (optional)
+      - PROXY_LIST=${PROXY_LIST:-}
+      - PROXY_SERVICE_URL=${PROXY_SERVICE_URL:-}
+      - PROXY_SERVICE_KEY=${PROXY_SERVICE_KEY:-}
+      # Rate Limits
+      - DEFAULT_RATE_LIMIT_PER_MINUTE=${DEFAULT_RATE_LIMIT_PER_MINUTE:-100}
+      - DEFAULT_RATE_LIMIT_PER_DAY=${DEFAULT_RATE_LIMIT_PER_DAY:-10000}
+    volumes:
+      - scraper-data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - scraper-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: scraper-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - scraper-network
+
+volumes:
+  scraper-data:
+    name: scraper-api-data
+  redis-data:
+    name: scraper-redis-data
+
+networks:
+  scraper-network:
+    name: scraper-network
